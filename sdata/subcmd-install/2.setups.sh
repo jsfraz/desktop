@@ -27,7 +27,10 @@ function setup_tty_autologin(){
   x sudo mkdir -p "$dropin_dir"
   x bash -c "printf '%s\n' '[Service]' 'ExecStart=' 'ExecStart=-${agetty_bin} --autologin $(whoami) --noreset --noclear %I \${TERM}' | sudo tee '${dropin_dir}/autologin.conf' >/dev/null"
   x sudo systemctl daemon-reload
-  echo -e "${STY_YELLOW}Autologin on ${tty} takes effect after reboot. It only logs in: Hyprland must be started from the login shell (e.g. ~/.bash_profile) and the Quickshell lock screen enabled on startup, otherwise ${tty} is a shell without a password.${STY_RST}"
+  # Without this, autologin would only land on a passwordless shell
+  local autostart_marker="# >>> illogical-impulse: start Hyprland on tty1 >>>"
+  x bash -c 'profile=$1; marker=$2; grep -qF "$marker" "$profile" 2>/dev/null || printf "\n%s\nif [ \"\$(tty)\" = \"/dev/tty1\" ] && [ -z \"\$WAYLAND_DISPLAY\" ]; then\n  mkdir -p \"\$HOME/.cache\"\n  exec start-hyprland > \"\$HOME/.cache/hyprland.log\" 2>&1\nfi\n%s end\n" "$marker" "$marker" >> "$profile"' _ "$HOME/.profile" "$autostart_marker"
+  echo -e "${STY_YELLOW}Autologin on ${tty} takes effect after reboot. Enable the Quickshell lock screen on startup (Settings > Interface > Lock screen > Launch on startup) so the session is not left unlocked.${STY_RST}"
 }
 #####################################################################################
 # These python packages are installed using uv into the venv (virtual environment). Once the folder of the venv gets deleted, they are all gone cleanly. So it's considered as setups, not dependencies.
