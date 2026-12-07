@@ -561,12 +561,6 @@ Singleton {
                 property string savePath: "" // only copy to clipboard when empty
             }
 
-            property JsonObject sounds: JsonObject {
-                property bool battery: false
-                property bool pomodoro: false
-                property string theme: "freedesktop"
-            }
-
             property JsonObject time: JsonObject {
                 // https://doc.qt.io/qt-6/qtime.html#toString
                 property string format: "hh:mm"

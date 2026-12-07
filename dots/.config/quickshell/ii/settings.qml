@@ -69,19 +69,8 @@ ApplicationWindow {
             icon: "volume_up",
             subpages: [
                 {
-                    name: Translation.tr("Devices"),
-                    icon: "speaker",
-                    component: "modules/settings/sound/Devices.qml"
-                },
-                {
-                    name: Translation.tr("Protection"),
-                    icon: "hearing",
-                    component: "modules/settings/sound/Protection.qml"
-                },
-                {
-                    name: Translation.tr("Sounds"),
-                    icon: "notification_sound",
-                    component: "modules/settings/sound/Sounds.qml"
+                    name: "",
+                    component: "modules/settings/sound/Sound.qml"
                 }
             ]
         },
@@ -90,14 +79,8 @@ ApplicationWindow {
             icon: "battery_android_full",
             subpages: [
                 {
-                    name: Translation.tr("Battery"),
-                    icon: "battery_android_full",
-                    component: "modules/settings/power/Battery.qml"
-                },
-                {
-                    name: Translation.tr("Idle"),
-                    icon: "bedtime",
-                    component: "modules/settings/power/Idle.qml"
+                    name: "",
+                    component: "modules/settings/power/Power.qml"
                 }
             ]
         },

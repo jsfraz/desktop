@@ -15,7 +15,6 @@ Singleton {
     property bool isPluggedIn: isCharging || chargeState == UPowerDeviceState.PendingCharge
     property real percentage: UPower.displayDevice?.percentage ?? 1
     readonly property bool allowAutomaticSuspend: Config.options.battery.automaticSuspend
-    readonly property bool soundEnabled: Config.options.sounds.battery
 
     property bool isLow: available && (percentage <= Config.options.battery.low / 100)
     property bool isCritical: available && (percentage <= Config.options.battery.critical / 100)
@@ -60,8 +59,6 @@ Singleton {
             "-a", "Shell",
             "--hint=int:transient:1",
         ])
-
-        if (root.soundEnabled) Audio.playSystemSound("dialog-warning");
     }
 
     onIsCriticalAndNotChargingChanged: {
@@ -74,8 +71,6 @@ Singleton {
             "-a", "Shell",
             "--hint=int:transient:1",
         ]);
-
-        if (root.soundEnabled) Audio.playSystemSound("suspend-error");
     }
 
     onIsSuspendingAndNotChargingChanged: {
@@ -93,16 +88,5 @@ Singleton {
             "-a", "Shell",
             "--hint=int:transient:1",
         ]);
-
-        if (root.soundEnabled) Audio.playSystemSound("complete");
-    }
-
-    onIsPluggedInChanged: {
-        if (!root.available || !root.soundEnabled) return;
-        if (isPluggedIn) {
-            Audio.playSystemSound("power-plug")
-        } else {
-            Audio.playSystemSound("power-unplug")
-        }
     }
 }
