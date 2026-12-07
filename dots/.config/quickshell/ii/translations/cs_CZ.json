@@ -272,7 +272,6 @@
   "App": "Aplikace",
   "Sides": "Strany",
   "No active player": "Žádný aktivní přehrávač",
-  "Not all options are available in this app. You should also check the config file by hitting the \"Config file\" button on the topleft corner or opening %1 manually.": "V této aplikaci nejsou dostupné všechny možnosti. Podívejte se i do konfiguračního souboru tlačítkem „Config file“ v levém horním rohu nebo otevřete soubor %1 ručně.",
   "There might be a download in progress": "Možná probíhá stahování",
   "Math result": "Výsledek výpočtu",
   "Fidelity": "Věrnost",
@@ -307,7 +306,6 @@
   "Dots": "Tečky",
   "Cloudflare WARP (1.1.1.1)": "Cloudflare WARP (1.1.1.1)",
   "Volume mixer": "Míchání hlasitosti",
-  "Config file": "Konfigurační soubor",
   "API key set for %1": "API klíč nastaven pro %1",
   "Online via %1 | %2's model": "Online přes %1 | Model %2",
   "Shell command": "Příkaz shellu",
@@ -562,11 +560,11 @@
   "Auto,": "Automaticky,",
   "Normal": "Normální",
   "Force hover open at absolute corner": "Vynutit otevírání najetím v absolutním rohu",
-  "Open the shell config file\nAlternatively right-click to copy path": "Otevřít konfigurační soubor shellu\nPřípadně klikněte pravým pro zkopírování cesty",
   "Recognize music": "Rozpoznat hudbu",
   "Stroke width": "Tloušťka tahu",
   "Use varying shapes for password characters": "Používat různé tvary pro znaky hesla",
   "Battery full": "Baterie plná",
   "Pin": "Připnout",
-  "Unpin": "Odepnout"
+  "Unpin": "Odepnout",
+  "Not all options are available in this app. You should also check the config file by opening %1 manually.": "V této aplikaci nejsou dostupné všechny možnosti. Podívejte se i do konfiguračního souboru otevřením %1 ručně."
 }

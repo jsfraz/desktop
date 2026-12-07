@@ -272,7 +272,6 @@
   "App": "App",
   "Sides": "Sides",
   "No active player": "No active player",
-  "Not all options are available in this app. You should also check the config file by hitting the \"Config file\" button on the topleft corner or opening %1 manually.": "Not all options are available in this app. You should also check the config file by hitting the \"Config file\" button on the topleft corner or opening %1 manually.",
   "There might be a download in progress": "There might be a download in progress",
   "Math result": "Math result",
   "Fidelity": "Fidelity",
@@ -307,7 +306,6 @@
   "Dots": "Dots",
   "Cloudflare WARP (1.1.1.1)": "Cloudflare WARP (1.1.1.1)",
   "Volume mixer": "Volume mixer",
-  "Config file": "Config file",
   "API key set for %1": "API key set for %1",
   "Online via %1 | %2's model": "Online via %1 | %2's model",
   "Shell command": "Shell command",
@@ -562,11 +560,11 @@
   "Auto,": "Auto,",
   "Normal": "Normal",
   "Force hover open at absolute corner": "Force hover open at absolute corner",
-  "Open the shell config file\nAlternatively right-click to copy path": "Open the shell config file\nAlternatively right-click to copy path",
   "Recognize music": "Recognize music",
   "Stroke width": "Stroke width",
   "Use varying shapes for password characters": "Use varying shapes for password characters",
   "Battery full": "Battery full",
   "Pin": "Pin",
-  "Unpin": "Unpin"
+  "Unpin": "Unpin",
+  "Not all options are available in this app. You should also check the config file by opening %1 manually.": "Not all options are available in this app. You should also check the config file by opening %1 manually."
 }
