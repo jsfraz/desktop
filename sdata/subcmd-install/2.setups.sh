@@ -33,6 +33,9 @@ if [[ -d /run/systemd/system ]]; then
     if [[ "$OS_GROUP_ID" == "fedora" ]]; then
       v bash -c "echo uinput | sudo tee /etc/modules-load.d/uinput.conf"
       v bash -c 'echo SUBSYSTEM==\"misc\", KERNEL==\"uinput\", MODE=\"0660\", GROUP=\"input\" | sudo tee /etc/udev/rules.d/99-uinput.rules'
+    elif [[ "$OS_GROUP_ID" == "suse" ]]; then
+      v bash -c "printf 'uinput\ni2c-dev\n' | sudo tee /etc/modules-load.d/ii-input.conf"
+      v bash -c 'echo SUBSYSTEM==\"misc\", KERNEL==\"uinput\", MODE=\"0660\", GROUP=\"input\" | sudo tee /etc/udev/rules.d/99-uinput.rules'
     else
       v bash -c "echo i2c-dev | sudo tee /etc/modules-load.d/i2c-dev.conf"
     fi
@@ -104,4 +107,7 @@ fi
 
 v gsettings set org.gnome.desktop.interface font-name 'Google Sans Flex Medium 11 @opsz=11,wght=500'
 v gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-v kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Darkly
+case "$OS_GROUP_ID" in
+  suse) v kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze ;;
+  *) v kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Darkly ;;
+esac

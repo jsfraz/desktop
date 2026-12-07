@@ -13,7 +13,7 @@ Options for install:
       --skip-allgreeting    Skip the whole process greeting
       --skip-alldeps        Skip the whole process installing dependency
       --skip-allsetups      Skip the whole process setting up permissions/services etc
-      --skip-allfiles       Skip the whole process copying configuration files
+      --skip-allfiles       Skip the whole process linking configuration files
       --ignore-outdate      Ignore outdate checking for community supported \"dist-*\".
   -s, --skip-sysupdate      Skip system package upgrade e.g. \"sudo pacman -Syu\"
       --skip-plasmaintg     Skip installing plasma-browser-integration
@@ -23,7 +23,7 @@ Options for install:
       --skip-hyprland-entry Skip installing the entry config for Hyprland
       --skip-fish           Skip installing the config for Fish
       --skip-fontconfig     Skip installing the config for fontconfig
-      --skip-miscconf       Skip copying the dirs and files to \".configs\" except for
+      --skip-miscconf       Skip linking the dirs and files to \".configs\" except for
                             Quickshell, Fish and Hyprland
       --core                Alias of --skip-{plasmaintg,fish,miscconf,fontconfig}
       --fontset <set>       Use a set of pre-defined font and config (currently only fontconfig).

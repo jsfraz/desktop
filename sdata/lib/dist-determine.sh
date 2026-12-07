@@ -103,7 +103,10 @@ elif [[ "$OS_DISTRO_ID" == "fedora" ]]; then
 elif [[ "$OS_DISTRO_ID_LIKE" == "fedora" ]]; then
   OS_GROUP_ID="fedora"
   print_os_group_id_functions=(print_os_group_id{,_alike,_unofficial})
-elif [[ "$OS_DISTRO_ID" =~ ^(opensuse-leap|opensuse-tumbleweed)$ ]] || [[ "$OS_DISTRO_ID_LIKE" =~ ^(opensuse|suse)(\ (opensuse|suse))?$ ]]; then
+elif [[ "$OS_DISTRO_ID" == "opensuse-tumbleweed" ]]; then
+  OS_GROUP_ID="suse"
+  print_os_group_id_functions=(print_os_group_id{,_unofficial})
+elif [[ "$OS_DISTRO_ID_LIKE" =~ ^(opensuse|suse)(\ (opensuse|suse))?$ ]]; then
   OS_GROUP_ID="suse"
   INSTALL_VIA_NIX=true
   print_os_group_id_functions=(print_os_group_id{,_unsupported})

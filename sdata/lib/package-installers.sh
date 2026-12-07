@@ -33,6 +33,18 @@ install-Gabarito(){
   x cd $REPO_ROOT
 }
 
+# Used by distros whose repositories do not package these fonts.
+install-font-file(){
+  local name="$1"
+  local url="$2"
+  x mkdir -p $REPO_ROOT/cache/fonts
+  x cd $REPO_ROOT/cache/fonts
+  x curl -L --fail --show-error -o "$name" "$url"
+  x sudo mkdir -p /usr/local/share/fonts/TTF/
+  x sudo cp "$name" /usr/local/share/fonts/TTF/
+  x cd $REPO_ROOT
+}
+
 install-bibata(){
   x mkdir -p $REPO_ROOT/cache/bibata-cursor
   x cd $REPO_ROOT/cache/bibata-cursor
@@ -51,7 +63,16 @@ install-MicroTeX(){
   x cd $REPO_ROOT/cache/MicroTeX
   try git init -b master
   try git remote add origin https://github.com/NanoMichael/MicroTeX.git
+  try git checkout -- .
   x git pull origin master && git submodule update --init --recursive
+  # Tumbleweed ships gtksourceviewmm-4.0 instead of 3.0.
+  if pkg-config --exists gtksourceviewmm-4.0 && ! pkg-config --exists gtksourceviewmm-3.0; then
+    x sed -i 's/gtksourceviewmm-3\.0/gtksourceviewmm-4.0/' CMakeLists.txt
+  fi
+  # fontconfig 2.18 no longer declares FcFreeTypeQuery in fontconfig.h.
+  if ! grep -q fcfreetype.h src/platform/cairo/graphic_cairo.cpp; then
+    x sed -i 's|#include <fontconfig/fontconfig.h>|#include <fontconfig/fontconfig.h>\n#include <fontconfig/fcfreetype.h>|' src/platform/cairo/graphic_cairo.cpp
+  fi
   x mkdir -p build
   x cd build
   x cmake ..

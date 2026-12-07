@@ -31,6 +31,13 @@
 #
 set -euo pipefail
 
+# Symlinked configs are already live; copying would silently turn them back into copies.
+if find "${XDG_CONFIG_HOME}" -type l -lname "${REPO_ROOT}/*" -print -quit 2>/dev/null | grep -q .; then
+  printf '%s\n' "Config files are symlinks into $REPO_ROOT; exp-update would replace them with copies." \
+    "After \"git pull\", run \"./setup install-files\" instead." >&2
+  exit 1
+fi
+
 # Note: The detect_repo_structure function below auto-detects the folder layout
 # Try to find the packages directory (different names in different versions)
 if which pacman &>/dev/null; then
