@@ -387,6 +387,21 @@ Singleton {
                 property bool materialShapeChars: true
             }
 
+            property JsonObject idle: JsonObject {
+                property JsonObject lock: JsonObject {
+                    property bool enable: true
+                    property int timeout: 5 // minutes
+                }
+                property JsonObject blank: JsonObject {
+                    property bool enable: true
+                    property int timeout: 10 // minutes
+                }
+                property JsonObject suspend: JsonObject {
+                    property bool enable: true
+                    property int timeout: 15 // minutes
+                }
+            }
+
             property JsonObject media: JsonObject {
                 // Attempt to remove dupes (the aggregator playerctl one and browsers' native ones when there's plasma browser integration)
                 property bool filterDuplicatePlayers: true

@@ -100,6 +100,13 @@ Scope {
         GlobalStates.screenLocked = true;
     }
 
+    Connections {
+        target: GlobalStates
+        function onLockRequested() {
+            root.lock();
+        }
+    }
+
     IpcHandler {
         target: "lock"
 
