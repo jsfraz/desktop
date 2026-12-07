@@ -353,7 +353,9 @@ ApplicationWindow {
     }
 
     function goBack() {
-        root.subpageIndex = -1;
+        if (pageExitAnim.running)
+            return;
+        pageExitAnim.start();
     }
 
     visible: true
@@ -554,7 +556,14 @@ ApplicationWindow {
                     spacing: 0
 
                     RowLayout { // Subpage header with back button
-                        visible: root.showingSubpage
+                        opacity: root.showingSubpage ? 1 : 0
+                        visible: opacity > 0
+                        Behavior on opacity {
+                            NumberAnimation {
+                                duration: 150
+                                easing.type: Easing.OutCubic
+                            }
+                        }
                         Layout.fillWidth: true
                         Layout.margins: 8
                         Layout.bottomMargin: 0
@@ -599,33 +608,114 @@ ApplicationWindow {
                         active: Config.ready
                         visible: !root.showingCategoryList
                         source: root.activeComponent
-                        onSourceChanged: switchAnim.restart()
+                        onSourceChanged: pageEnterAnim.restart()
 
-                        SequentialAnimation {
-                            id: switchAnim
+                        transform: Translate {
+                            id: pageShift
+                            x: 0
+                        }
+
+                        SequentialAnimation { // Subpage opens: slides in from the right
+                            id: pageEnterAnim
+                            PropertyAction {
+                                target: pageShift
+                                property: "x"
+                                value: 28
+                            }
                             PropertyAction {
                                 target: pageLoader
                                 property: "opacity"
                                 value: 0
                             }
-                            NumberAnimation {
-                                target: pageLoader
-                                properties: "opacity"
-                                from: 0
-                                to: 1
-                                duration: 200
-                                easing.type: Appearance.animation.elementMoveEnter.type
-                                easing.bezierCurve: Appearance.animationCurves.emphasizedLastHalf
+                            ParallelAnimation {
+                                NumberAnimation {
+                                    target: pageShift
+                                    property: "x"
+                                    to: 0
+                                    duration: 220
+                                    easing.type: Easing.OutCubic
+                                }
+                                NumberAnimation {
+                                    target: pageLoader
+                                    property: "opacity"
+                                    to: 1
+                                    duration: 160
+                                    easing.type: Easing.OutCubic
+                                }
+                            }
+                        }
+
+                        SequentialAnimation { // Subpage closes: slides out to the right, then the list shows
+                            id: pageExitAnim
+                            ParallelAnimation {
+                                NumberAnimation {
+                                    target: pageShift
+                                    property: "x"
+                                    to: 28
+                                    duration: 160
+                                    easing.type: Easing.InCubic
+                                }
+                                NumberAnimation {
+                                    target: pageLoader
+                                    property: "opacity"
+                                    to: 0
+                                    duration: 160
+                                    easing.type: Easing.InCubic
+                                }
+                            }
+                            ScriptAction {
+                                script: {
+                                    root.subpageIndex = -1;
+                                    pageShift.x = 0;
+                                    pageLoader.opacity = 1;
+                                }
                             }
                         }
                     }
 
                     Loader {
+                        id: categoryLoader
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         active: Config.ready && root.showingCategoryList
                         visible: active
                         sourceComponent: categoryListPage
+                        onVisibleChanged: if (visible) categoryEnterAnim.restart()
+
+                        transform: Translate {
+                            id: categoryShift
+                            x: 0
+                        }
+
+                        SequentialAnimation { // Going back: the list slides in from the right
+                            id: categoryEnterAnim
+                            PropertyAction {
+                                target: categoryShift
+                                property: "x"
+                                value: 28
+                            }
+                            PropertyAction {
+                                target: categoryLoader
+                                property: "opacity"
+                                value: 0
+                            }
+                            ParallelAnimation {
+                                NumberAnimation {
+                                    target: categoryShift
+                                    property: "x"
+                                    to: 0
+                                    duration: 220
+                                    easing.type: Easing.OutCubic
+                                }
+                                NumberAnimation {
+                                    target: categoryLoader
+                                    property: "opacity"
+                                    to: 1
+                                    duration: 160
+                                    easing.type: Easing.OutCubic
+                                }
+                            }
+                        }
                     }
                 }
             }
