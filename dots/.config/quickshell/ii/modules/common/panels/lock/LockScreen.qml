@@ -139,12 +139,18 @@ Scope {
 
     function initIfReady() {
         if (!Config.ready || !Persistent.ready) return;
-        if (Config.options.lock.launchOnStartup && Persistent.isNewHyprlandInstance) {
+        if (Config.options.lock.launchOnStartup && Persistent.isNewHyprlandInstance && !GlobalStates.startupLockHandled) {
+            GlobalStates.startupLockHandled = true;
             root.lock();
         } else {
             KeyringStorage.fetchKeyringData();
         }
     }
+
+    // LockScreen can be created after Config/Persistent are already ready, so the
+    // readyChanged handlers below may never fire.
+    Component.onCompleted: root.initIfReady()
+
     Connections {
         target: Config
         function onReadyChanged() {
