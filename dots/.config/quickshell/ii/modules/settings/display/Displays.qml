@@ -7,6 +7,7 @@ import qs.modules.common.widgets
 
 ContentPage {
     forceWidth: true
+    title: Translation.tr("Displays")
 
     ContentSection {
         icon: "monitor"
@@ -88,6 +89,84 @@ ContentPage {
             mainText: Translation.tr("Copy configuration path")
             onClicked: {
                 Quickshell.clipboardText = `${Directories.config}/hypr/hyprland/general.lua`;
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "fullscreen_exit"
+        title: Translation.tr("Screen round corner")
+
+        ConfigSelectionArray {
+            currentValue: Config.options.appearance.fakeScreenRounding
+            onSelected: newValue => {
+                Config.options.appearance.fakeScreenRounding = newValue;
+            }
+            options: [
+                {
+                    displayName: Translation.tr("No"),
+                    icon: "close",
+                    value: 0
+                },
+                {
+                    displayName: Translation.tr("Yes"),
+                    icon: "check",
+                    value: 1
+                },
+                {
+                    displayName: Translation.tr("When not fullscreen"),
+                    icon: "fullscreen_exit",
+                    value: 2
+                }
+            ]
+        }
+    }
+
+    ContentSection {
+        icon: "nightlight"
+        title: Translation.tr("Night light")
+
+        ConfigSwitch {
+            buttonIcon: "check"
+            text: Translation.tr("Automatic")
+            checked: Config.options.light.night.automatic
+            onCheckedChanged: {
+                Config.options.light.night.automatic = checked;
+            }
+            StyledToolTip {
+                text: Translation.tr("Turns the warm color filter on between the times below")
+            }
+        }
+
+        ConfigTextField {
+            icon: "schedule"
+            text: Translation.tr("From")
+            value: Config.options.light.night.from
+            placeholder: "19:00"
+            onEdited: newValue => {
+                Config.options.light.night.from = newValue;
+            }
+        }
+
+        ConfigTextField {
+            icon: "schedule"
+            text: Translation.tr("To")
+            value: Config.options.light.night.to
+            placeholder: "06:30"
+            onEdited: newValue => {
+                Config.options.light.night.to = newValue;
+            }
+        }
+
+        ConfigSpinBox {
+            icon: "thermostat"
+            text: Translation.tr("Color temperature (K)")
+            value: Config.options.light.night.colorTemperature
+            from: 1000
+            to: 6500
+            stepSize: 100
+            onValueChanged: {
+                Config.options.light.night.colorTemperature = value;
             }
         }
     }

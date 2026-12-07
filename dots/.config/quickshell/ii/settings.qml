@@ -48,19 +48,8 @@ ApplicationWindow {
             icon: "monitor",
             subpages: [
                 {
-                    name: Translation.tr("Monitors"),
-                    icon: "monitor",
-                    component: "modules/settings/display/Monitors.qml"
-                },
-                {
-                    name: Translation.tr("Screen corners"),
-                    icon: "fullscreen_exit",
-                    component: "modules/settings/display/Corners.qml"
-                },
-                {
-                    name: Translation.tr("Night light"),
-                    icon: "nightlight",
-                    component: "modules/settings/display/NightLight.qml"
+                    name: "",
+                    component: "modules/settings/display/Displays.qml"
                 }
             ]
         },
