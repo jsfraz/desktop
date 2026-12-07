@@ -20,23 +20,19 @@ ContentPage {
         onClicked: {
             Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode ${dark ? "dark" : "light"} --noswitch`]);
         }
-        contentItem: Item {
-            anchors.centerIn: parent
-            ColumnLayout {
-                anchors.centerIn: parent
-                spacing: 0
-                MaterialSymbol {
-                    Layout.alignment: Qt.AlignHCenter
-                    iconSize: 30
-                    text: dark ? "dark_mode" : "light_mode"
-                    color: smallLightDarkPreferenceButton.colText
-                }
-                StyledText {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: dark ? Translation.tr("Dark") : Translation.tr("Light")
-                    font.pixelSize: Appearance.font.pixelSize.smaller
-                    color: smallLightDarkPreferenceButton.colText
-                }
+        contentItem: ColumnLayout {
+            spacing: 0
+            MaterialSymbol {
+                Layout.alignment: Qt.AlignHCenter
+                iconSize: 30
+                text: dark ? "dark_mode" : "light_mode"
+                color: smallLightDarkPreferenceButton.colText
+            }
+            StyledText {
+                Layout.alignment: Qt.AlignHCenter
+                text: dark ? Translation.tr("Dark") : Translation.tr("Light")
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                color: smallLightDarkPreferenceButton.colText
             }
         }
     }
