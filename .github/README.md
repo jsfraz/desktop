@@ -4,6 +4,10 @@ Personal fork of [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland), 
 
 Fork deviations from upstream: files are installed as **symlinks** instead of copies (the repo is the source of truth, not `~/.config`), openSUSE Tumbleweed is supported via `sdata/dist-suse/`, and personal Hyprland overrides live in `dots/.config/hypr/custom/`, loaded last by `hyprland.lua`.
 
+## Features
+
+TODO
+
 ## Installation
 
 ```bash
