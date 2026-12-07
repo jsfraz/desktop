@@ -1,3 +1,72 @@
+# desktop
+
+Personal fork of [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland), the `illogical-impulse` Hyprland + Quickshell setup for openSUSE Tumbleweed.
+
+Fork deviations from upstream: files are installed as **symlinks** instead of copies (the repo is the source of truth, not `~/.config`), openSUSE Tumbleweed is supported via `sdata/dist-suse/`, and personal Hyprland overrides live in `dots/.config/hypr/custom/`, loaded last by `hyprland.lua`.
+
+## Installation
+
+```bash
+git clone https://github.com/jsfraz/desktop desktop
+cd desktop/
+./setup install
+```
+
+`./setup install` runs interactively, shows every command before running it, and does three steps: install dependencies, set up services/permissions, then link `dots/` into `~/.config` and `~/.local/share`. It must not be run as root or with `sudo`.
+
+Updating and maintaining:
+
+```bash
+./setup install-files      # re-link files, e.g. after adding new ones to dots/
+./setup exp-update         # update without a full reinstall
+./setup uninstall          # remove links and services
+```
+
+Because files are symlinked, editing `dots/` changes the live config immediately — new files and directories only appear after `./setup install-files`.
+
+## Recommanded steps
+
+- disk encryption + verification using **Only password** method
+- `/` BTRFS, enable snapshots
+- `/home` XFS
+- disable swap
+
+### [Move Docker data](https://evodify.com/change-docker-storage-location/) to `/home`
+
+Edit `/etc/docker/daemon.json` (**change username to your user!**):
+
+```json
+{
+  "data-root": "/home/razj/.docker_data"
+}
+```
+
+And restart Docker:
+
+```bash
+sudo systemctl restart docker
+```
+
+### [zram](https://software.opensuse.org/package/systemd-zram-service)
+
+```bash
+sudo zypper in systemd-zram-service
+sudo systemctl enable --now zramswap.service
+```
+
+### `sudo` without password (optional)
+
+Edit `sudoers` file using `sudo EDITOR=nano visudo` and add line for your user:
+
+```txt
+your_username ALL=(ALL) NOPASSWD: ALL
+```
+
+## Recommanded software
+
+TODO manual edit
+
+<!--
 <div align="center">
     <h1>【 end_4's Hyprland dotfiles 】</h1>
     <h3></h3>
@@ -175,4 +244,4 @@ Widget system: EWW | Support: No
 
  - Inspiration: osu!lazer (Hybrid), Windows 11 (Windoes), AvdanOS (NovelKnock), Material Design 3 (m3ww & later)
  - Copying: Absolutely, feel free. Just follow the license and it's all good
- 
+-->
