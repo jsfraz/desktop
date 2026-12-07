@@ -22,6 +22,8 @@ Scope {
     property bool fingerprintsConfigured: false
     property var targetAction: LockContext.ActionEnum.Unlock
     property bool alsoInhibitIdle: false
+    // openSUSE keeps vendor PAM configs in /usr/lib/pam.d, Arch and Fedora use /etc/pam.d
+    property string pamConfigDirectory: "/etc/pam.d"
 
     function resetTargetAction() {
         root.targetAction = LockContext.ActionEnum.Unlock;
@@ -95,8 +97,21 @@ Scope {
         }
     }
     
+    Process {
+        id: pamConfigDirectoryCheckProc
+        running: true
+        command: ["bash", "-c", "for d in /etc/pam.d /usr/lib/pam.d; do [ -f \"$d/login\" ] && { echo \"$d\"; break; }; done"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const dir = text.trim();
+                if (dir !== "") root.pamConfigDirectory = dir;
+            }
+        }
+    }
+
     PamContext {
         id: pam
+        configDirectory: root.pamConfigDirectory
 
         // pam_unix will ask for a response for the password prompt
         onPamMessage: {
