@@ -131,16 +131,6 @@ ContentPage {
             }
 
             ConfigTextField {
-                icon: "imagesearch_roller"
-                text: Translation.tr("Image search base URL")
-                value: Config.options.search.imageSearch.imageSearchEngineBaseUrl
-                placeholder: "https://lens.google.com/uploadbyurl?url="
-                onEdited: newValue => {
-                    Config.options.search.imageSearch.imageSearchEngineBaseUrl = newValue;
-                }
-            }
-
-            ConfigTextField {
                 icon: "block"
                 text: Translation.tr("Excluded sites")
                 value: (Config.options.search.excludedSites ?? []).join(", ")

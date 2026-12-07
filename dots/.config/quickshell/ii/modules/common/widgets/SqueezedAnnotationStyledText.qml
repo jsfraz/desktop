@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.modules.common
 
-// Annotation similar to how Google Lens does it.
+// Annotation similar to how visual search tools do it.
 Item {
     id: root
 

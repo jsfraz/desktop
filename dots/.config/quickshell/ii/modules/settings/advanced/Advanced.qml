@@ -152,76 +152,8 @@ ContentPage {
     }
 
     ContentSection {
-        icon: "point_scan"
-        title: Translation.tr("Overlay: Crosshair")
-
-        MaterialTextArea {
-            Layout.fillWidth: true
-            placeholderText: Translation.tr("Crosshair code (in Valorant's format)")
-            text: Config.options.crosshair.code
-            wrapMode: TextEdit.Wrap
-            onTextChanged: {
-                Config.options.crosshair.code = text;
-            }
-        }
-
-        RowLayout {
-            StyledText {
-                Layout.leftMargin: 10
-                color: Appearance.colors.colSubtext
-                font.pixelSize: Appearance.font.pixelSize.smallie
-                text: Translation.tr("Press Super+G to open the overlay and pin the crosshair")
-            }
-            Item {
-                Layout.fillWidth: true
-            }
-            RippleButtonWithIcon {
-                id: editorButton
-                buttonRadius: Appearance.rounding.full
-                materialIcon: "open_in_new"
-                mainText: Translation.tr("Open editor")
-                onClicked: {
-                    Qt.openUrlExternally(`https://www.vcrdb.net/builder?c=${Config.options.crosshair.code}`);
-                }
-                StyledToolTip {
-                    text: "www.vcrdb.net"
-                }
-            }
-        }
-    }
-
-    ContentSection {
-        icon: "point_scan"
-        title: Translation.tr("Overlay: Floating Image")
-
-        MaterialTextArea {
-            Layout.fillWidth: true
-            placeholderText: Translation.tr("Image source")
-            text: Config.options.overlay.floatingImage.imageSource
-            wrapMode: TextEdit.Wrap
-            onTextChanged: {
-                Config.options.overlay.floatingImage.imageSource = text;
-            }
-        }
-
-        ConfigSlider {
-            text: Translation.tr("Scale (%)")
-            value: Config.options.overlay.floatingImage.scale * 100
-            usePercentTooltip: false
-            textWidth: 220
-            buttonIcon: "zoom_out_map"
-            from: 10
-            to: 200
-            stopIndicatorValues: [50]
-            onValueChanged: {
-                Config.options.overlay.floatingImage.scale = value / 100;
-            }
-        }
-    }
-
-    ContentSection {
         icon: "screenshot_frame_2"
-        title: Translation.tr("Region selector (screen snipping/Google Lens)")
+        title: Translation.tr("Region selector (screen snipping)")
 
         ContentSubsection {
             title: Translation.tr("Hint target regions")
@@ -302,21 +234,6 @@ ContentPage {
                 onValueChanged: {
                     Config.options.regionSelector.targetRegions.selectionPadding = value;
                 }
-            }
-        }
-
-        ContentSubsection {
-            title: Translation.tr("Google Lens")
-
-            ConfigSelectionArray {
-                currentValue: Config.options.search.imageSearch.useCircleSelection ? "circle" : "rectangles"
-                onSelected: newValue => {
-                    Config.options.search.imageSearch.useCircleSelection = (newValue === "circle");
-                }
-                options: [
-                    { icon: "activity_zone", value: "rectangles", displayName: Translation.tr("Rectangular selection") },
-                    { icon: "gesture", value: "circle", displayName: Translation.tr("Circle to Search") }
-                ]
             }
         }
 

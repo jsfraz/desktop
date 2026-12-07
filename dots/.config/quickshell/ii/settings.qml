@@ -133,11 +133,6 @@ ApplicationWindow {
                     name: Translation.tr("Scrolling"),
                     icon: "swap_vert",
                     component: "modules/settings/keyboard/Scrolling.qml"
-                },
-                {
-                    name: Translation.tr("On-screen keyboard"),
-                    icon: "keyboard_alt",
-                    component: "modules/settings/keyboard/OnScreenKeyboard.qml"
                 }
             ]
         },
@@ -234,11 +229,6 @@ ApplicationWindow {
             icon: "settings",
             subpages: [
                 {
-                    name: Translation.tr("AI"),
-                    icon: "neurology",
-                    component: "modules/settings/services/Ai.qml"
-                },
-                {
                     name: Translation.tr("Translation"),
                     icon: "translate",
                     component: "modules/settings/services/TranslationService.qml"
@@ -254,9 +244,9 @@ ApplicationWindow {
                     component: "modules/settings/services/Weather.qml"
                 },
                 {
-                    name: Translation.tr("Music Recognition"),
-                    icon: "music_cast",
-                    component: "modules/settings/services/MusicRecognition.qml"
+                    name: Translation.tr("Networking"),
+                    icon: "cell_tower",
+                    component: "modules/settings/services/Networking.qml"
                 },
                 {
                     name: Translation.tr("Save paths"),

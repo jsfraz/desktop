@@ -14,4 +14,4 @@ Note:
 ## Notes
 - `quickshell` and `matugen` come from the OBS project `home:AvengeMedia:danklinux`, which is maintained by the upstream quickshell developers. The stable `quickshell` 0.3.2 matches the commit pinned in `sdata/dist-arch/illogical-impulse-quickshell-git`.
 - MicroTeX is built from source and installed to `/opt/MicroTeX`.
-- `adw-gtk3`, `darkly`, `breeze-plus`, `bibata-cursor-theme` and `songrec` are not packaged in Tumbleweed. The install uses available Breeze equivalents for the Qt style and cursor.
+- `adw-gtk3`, `darkly`, `breeze-plus` and `bibata-cursor-theme` are not packaged in Tumbleweed. The install uses available Breeze equivalents for the Qt style and cursor.
