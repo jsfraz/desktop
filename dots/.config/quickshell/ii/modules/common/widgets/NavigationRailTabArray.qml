@@ -27,9 +27,10 @@ Item {
 
         Behavior on anchors.topMargin {
             NumberAnimation {
+                // No overshoot: the highlight would be clipped at the first and last item
                 duration: Appearance.animationCurves.expressiveFastSpatialDuration
                 easing.type: Appearance.animation.elementMove.type
-                easing.bezierCurve: Appearance.animationCurves.expressiveFastSpatial
+                easing.bezierCurve: Appearance.animationCurves.emphasizedDecel
             }
         }
     }

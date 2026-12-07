@@ -70,20 +70,8 @@ TabButton {
                     implicitWidth: root.visualWidth
                 }
             }
-            transitions: Transition {
-                AnchorAnimation {
-                    duration: Appearance.animation.elementMoveFast.duration
-                    easing.type: Appearance.animation.elementMoveFast.type
-                    easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
-                }
-                PropertyAnimation {
-                    target: itemBackground
-                    property: "implicitWidth"
-                    duration: Appearance.animation.elementMove.duration
-                    easing.type: Appearance.animation.elementMove.type
-                    easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
-                }
-            }
+            // No transitions on purpose: `expanded` is constant per rail now, and animating
+            // it made the first frame of the settings window render in the collapsed layout.
 
             Behavior on color {
                 animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
@@ -132,13 +120,6 @@ TabButton {
                         left: itemIconBackground.right
                         verticalCenter: itemIconBackground.verticalCenter
                     }
-                }
-            }
-            transitions: Transition {
-                AnchorAnimation {
-                    duration: Appearance.animation.elementMoveFast.duration
-                    easing.type: Appearance.animation.elementMoveFast.type
-                    easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
                 }
             }
             text: buttonText
