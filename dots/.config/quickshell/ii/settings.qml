@@ -24,48 +24,337 @@ ApplicationWindow {
     property bool showNextTime: false
     property var pages: [
         {
-            name: Translation.tr("Quick"),
-            icon: "instant_mix",
-            component: "modules/settings/QuickConfig.qml"
+            name: Translation.tr("Network"),
+            icon: "wifi",
+            subpages: [
+                {
+                    name: "",
+                    component: "modules/settings/network/Network.qml"
+                }
+            ]
         },
         {
-            name: Translation.tr("General"),
-            icon: "browse",
-            component: "modules/settings/GeneralConfig.qml"
+            name: Translation.tr("Bluetooth"),
+            icon: "bluetooth",
+            subpages: [
+                {
+                    name: "",
+                    component: "modules/settings/bluetooth/Bluetooth.qml"
+                }
+            ]
         },
         {
-            name: Translation.tr("Bar"),
+            name: Translation.tr("Displays"),
+            icon: "monitor",
+            subpages: [
+                {
+                    name: Translation.tr("Monitors"),
+                    icon: "monitor",
+                    component: "modules/settings/display/Monitors.qml"
+                },
+                {
+                    name: Translation.tr("Screen corners"),
+                    icon: "fullscreen_exit",
+                    component: "modules/settings/display/Corners.qml"
+                },
+                {
+                    name: Translation.tr("Night light"),
+                    icon: "nightlight",
+                    component: "modules/settings/display/NightLight.qml"
+                }
+            ]
+        },
+        {
+            name: Translation.tr("Sound"),
+            icon: "volume_up",
+            subpages: [
+                {
+                    name: Translation.tr("Devices"),
+                    icon: "speaker",
+                    component: "modules/settings/sound/Devices.qml"
+                },
+                {
+                    name: Translation.tr("Protection"),
+                    icon: "hearing",
+                    component: "modules/settings/sound/Protection.qml"
+                },
+                {
+                    name: Translation.tr("Sounds"),
+                    icon: "notification_sound",
+                    component: "modules/settings/sound/Sounds.qml"
+                }
+            ]
+        },
+        {
+            name: Translation.tr("Power"),
+            icon: "battery_android_full",
+            subpages: [
+                {
+                    name: Translation.tr("Battery"),
+                    icon: "battery_android_full",
+                    component: "modules/settings/power/Battery.qml"
+                },
+                {
+                    name: Translation.tr("Idle"),
+                    icon: "bedtime",
+                    component: "modules/settings/power/Idle.qml"
+                }
+            ]
+        },
+        {
+            name: Translation.tr("Appearance"),
+            icon: "palette",
+            subpages: [
+                {
+                    name: Translation.tr("Wallpaper"),
+                    icon: "wallpaper",
+                    component: "modules/settings/appearance/Wallpaper.qml"
+                },
+                {
+                    name: Translation.tr("Colors"),
+                    icon: "palette",
+                    component: "modules/settings/appearance/Colors.qml"
+                },
+                {
+                    name: Translation.tr("Fonts"),
+                    icon: "text_format",
+                    component: "modules/settings/appearance/Fonts.qml"
+                },
+                {
+                    name: Translation.tr("Transparency"),
+                    icon: "ev_shadow",
+                    component: "modules/settings/appearance/Transparency.qml"
+                },
+                {
+                    name: Translation.tr("App and terminal theming"),
+                    icon: "colors",
+                    component: "modules/settings/appearance/Theming.qml"
+                }
+            ]
+        },
+        {
+            name: Translation.tr("Keyboard & Mouse"),
+            icon: "keyboard",
+            subpages: [
+                {
+                    name: Translation.tr("Shortcuts"),
+                    icon: "keyboard",
+                    component: "modules/settings/keyboard/Cheatsheet.qml"
+                },
+                {
+                    name: Translation.tr("Hardware"),
+                    icon: "mouse",
+                    component: "modules/settings/keyboard/Hardware.qml"
+                },
+                {
+                    name: Translation.tr("Scrolling"),
+                    icon: "swap_vert",
+                    component: "modules/settings/keyboard/Scrolling.qml"
+                },
+                {
+                    name: Translation.tr("On-screen keyboard"),
+                    icon: "keyboard_alt",
+                    component: "modules/settings/keyboard/OnScreenKeyboard.qml"
+                }
+            ]
+        },
+        {
+            name: Translation.tr("Panel"),
             icon: "toast",
             iconRotation: 180,
-            component: "modules/settings/BarConfig.qml"
+            subpages: [
+                {
+                    name: Translation.tr("Behavior"),
+                    icon: "tune",
+                    component: "modules/settings/panel/Behavior.qml"
+                },
+                {
+                    name: Translation.tr("Auto-hide"),
+                    icon: "shelf_auto_hide",
+                    component: "modules/settings/panel/AutoHide.qml"
+                },
+                {
+                    name: Translation.tr("Indicators"),
+                    icon: "monitor_heart",
+                    component: "modules/settings/panel/Indicators.qml"
+                },
+                {
+                    name: Translation.tr("Utility buttons"),
+                    icon: "widgets",
+                    component: "modules/settings/panel/Buttons.qml"
+                },
+                {
+                    name: Translation.tr("Workspaces"),
+                    icon: "workspaces",
+                    component: "modules/settings/panel/Workspaces.qml"
+                },
+                {
+                    name: Translation.tr("Sidebars"),
+                    icon: "side_navigation",
+                    component: "modules/settings/panel/Sidebars.qml"
+                },
+                {
+                    name: Translation.tr("Tray"),
+                    icon: "shelf_position",
+                    component: "modules/settings/panel/Tray.qml"
+                }
+            ]
         },
         {
-            name: Translation.tr("Background"),
-            icon: "texture",
-            component: "modules/settings/BackgroundConfig.qml"
+            name: Translation.tr("Desktop & Widgets"),
+            icon: "widgets",
+            subpages: [
+                {
+                    name: Translation.tr("Clock"),
+                    icon: "schedule",
+                    component: "modules/settings/desktop/Clock.qml"
+                },
+                {
+                    name: Translation.tr("Weather"),
+                    icon: "weather_mix",
+                    component: "modules/settings/desktop/Weather.qml"
+                },
+                {
+                    name: Translation.tr("Parallax"),
+                    icon: "sync_alt",
+                    component: "modules/settings/desktop/Parallax.qml"
+                },
+                {
+                    name: Translation.tr("Dock"),
+                    icon: "call_to_action",
+                    component: "modules/settings/desktop/Dock.qml"
+                }
+            ]
         },
         {
-            name: Translation.tr("Interface"),
-            icon: "bottom_app_bar",
-            component: "modules/settings/InterfaceConfig.qml"
+            name: Translation.tr("Notifications"),
+            icon: "notifications",
+            subpages: [
+                {
+                    name: "",
+                    component: "modules/settings/notifications/Notifications.qml"
+                }
+            ]
+        },
+        {
+            name: Translation.tr("Lock Screen"),
+            icon: "lock",
+            subpages: [
+                {
+                    name: "",
+                    component: "modules/settings/lock/LockScreen.qml"
+                }
+            ]
         },
         {
             name: Translation.tr("Services"),
             icon: "settings",
-            component: "modules/settings/ServicesConfig.qml"
+            subpages: [
+                {
+                    name: Translation.tr("AI"),
+                    icon: "neurology",
+                    component: "modules/settings/services/Ai.qml"
+                },
+                {
+                    name: Translation.tr("Translation"),
+                    icon: "translate",
+                    component: "modules/settings/services/TranslationService.qml"
+                },
+                {
+                    name: Translation.tr("Search"),
+                    icon: "search",
+                    component: "modules/settings/services/Search.qml"
+                },
+                {
+                    name: Translation.tr("Weather"),
+                    icon: "weather_mix",
+                    component: "modules/settings/services/Weather.qml"
+                },
+                {
+                    name: Translation.tr("Music Recognition"),
+                    icon: "music_cast",
+                    component: "modules/settings/services/MusicRecognition.qml"
+                },
+                {
+                    name: Translation.tr("Save paths"),
+                    icon: "file_open",
+                    component: "modules/settings/services/Storage.qml"
+                },
+                {
+                    name: Translation.tr("Resources"),
+                    icon: "memory",
+                    component: "modules/settings/services/Resources.qml"
+                },
+                {
+                    name: Translation.tr("Launcher"),
+                    icon: "apps",
+                    component: "modules/settings/services/Launcher.qml"
+                }
+            ]
+        },
+        {
+            name: Translation.tr("System"),
+            icon: "computer",
+            subpages: [
+                {
+                    name: Translation.tr("Region & Language"),
+                    icon: "language",
+                    component: "modules/settings/system/RegionLanguage.qml"
+                },
+                {
+                    name: Translation.tr("Date & Time"),
+                    icon: "schedule",
+                    component: "modules/settings/system/DateTime.qml"
+                },
+                {
+                    name: Translation.tr("Default apps"),
+                    icon: "apps",
+                    component: "modules/settings/system/DefaultApps.qml"
+                },
+                {
+                    name: Translation.tr("Printers"),
+                    icon: "print",
+                    component: "modules/settings/system/Printers.qml"
+                },
+                {
+                    name: Translation.tr("About"),
+                    icon: "info",
+                    component: "modules/settings/system/About.qml"
+                }
+            ]
         },
         {
             name: Translation.tr("Advanced"),
             icon: "construction",
-            component: "modules/settings/AdvancedConfig.qml"
-        },
-        {
-            name: Translation.tr("About"),
-            icon: "info",
-            component: "modules/settings/About.qml"
+            subpages: [
+                {
+                    name: "",
+                    component: "modules/settings/advanced/Advanced.qml"
+                }
+            ]
         }
     ]
     property int currentPage: 0
+    property int subpageIndex: -1
+
+    readonly property var currentCategory: root.pages[root.currentPage]
+    readonly property var currentSubpage: root.currentCategory.subpages[Math.min(Math.max(0, root.subpageIndex), root.currentCategory.subpages.length - 1)]
+    readonly property bool showingCategoryList: root.currentCategory.subpages.length > 1 && root.subpageIndex < 0
+    readonly property bool showingSubpage: root.currentCategory.subpages.length > 1 && root.subpageIndex >= 0
+    readonly property string activeComponent: root.showingCategoryList ? "" : root.currentSubpage.component
+
+    function openPage(index) {
+        root.currentPage = index;
+        root.subpageIndex = -1;
+    }
+
+    function openSubpage(index) {
+        root.subpageIndex = index;
+    }
+
+    function goBack() {
+        root.subpageIndex = -1;
+    }
 
     visible: true
     onClosing: Qt.quit()
@@ -76,11 +365,60 @@ ApplicationWindow {
         Config.readWriteDelay = 0 // Settings app always only sets one var at a time so delay isn't needed
     }
 
-    minimumWidth: 750
+    minimumWidth: 860
     minimumHeight: 500
     width: 1100
     height: 750
     color: Appearance.m3colors.m3background
+
+    Component { // Landing page of a category with multiple subpages
+        id: categoryListPage
+        ContentPage {
+            forceWidth: true
+            title: root.currentCategory.name
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Repeater {
+                    model: root.currentCategory.subpages
+                    delegate: RippleButton {
+                        id: subpageButton
+                        required property int index
+                        required property var modelData
+                        Layout.fillWidth: true
+                        implicitHeight: 60
+                        horizontalPadding: 16
+                        verticalPadding: 8
+                        buttonRadius: Appearance.rounding.large
+                        colBackground: Appearance.colors.colLayer2
+                        colBackgroundHover: Appearance.colors.colLayer2Hover
+                        onClicked: root.openSubpage(subpageButton.index)
+                        contentItem: RowLayout {
+                            spacing: 16
+                            MaterialSymbol {
+                                text: subpageButton.modelData.icon
+                                iconSize: Appearance.font.pixelSize.hugeass
+                                color: Appearance.colors.colOnLayer2
+                            }
+                            StyledText {
+                                Layout.fillWidth: true
+                                text: subpageButton.modelData.name
+                                font.pixelSize: Appearance.font.pixelSize.normal
+                                color: Appearance.colors.colOnLayer2
+                            }
+                            MaterialSymbol {
+                                text: "chevron_right"
+                                iconSize: Appearance.font.pixelSize.large
+                                color: Appearance.colors.colSubtext
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 
     ColumnLayout {
         anchors {
@@ -91,21 +429,25 @@ ApplicationWindow {
         Keys.onPressed: (event) => {
             if (event.modifiers === Qt.ControlModifier) {
                 if (event.key === Qt.Key_PageDown) {
-                    root.currentPage = Math.min(root.currentPage + 1, root.pages.length - 1)
+                    root.openPage(Math.min(root.currentPage + 1, root.pages.length - 1))
                     event.accepted = true;
                 } 
                 else if (event.key === Qt.Key_PageUp) {
-                    root.currentPage = Math.max(root.currentPage - 1, 0)
+                    root.openPage(Math.max(root.currentPage - 1, 0))
                     event.accepted = true;
                 }
                 else if (event.key === Qt.Key_Tab) {
-                    root.currentPage = (root.currentPage + 1) % root.pages.length;
+                    root.openPage((root.currentPage + 1) % root.pages.length);
                     event.accepted = true;
                 }
                 else if (event.key === Qt.Key_Backtab) {
-                    root.currentPage = (root.currentPage - 1 + root.pages.length) % root.pages.length;
+                    root.openPage((root.currentPage - 1 + root.pages.length) % root.pages.length);
                     event.accepted = true;
                 }
+            }
+            else if (event.key === Qt.Key_Escape && root.showingSubpage) {
+                root.goBack();
+                event.accepted = true;
             }
         }
 
@@ -157,45 +499,47 @@ ApplicationWindow {
                 id: navRailWrapper
                 Layout.fillHeight: true
                 Layout.margins: 5
-                implicitWidth: navRail.expanded ? 150 : 56 // Collapsed rail width
-                Behavior on implicitWidth {
-                    animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-                }
+                implicitWidth: 190
                 NavigationRail { // Window content with navigation rail and content pane
                     id: navRail
                     anchors {
                         left: parent.left
+                        right: parent.right
                         top: parent.top
                         bottom: parent.bottom
                     }
                     spacing: 10
-                    expanded: root.width > 900
-                    
-                    NavigationRailExpandButton {
-                        focus: root.visible
-                    }
+                    expanded: true
 
-                    NavigationRailTabArray {
-                        currentIndex: root.currentPage
-                        expanded: navRail.expanded
-                        Repeater {
-                            model: root.pages
-                            NavigationRailButton {
-                                required property var index
-                                required property var modelData
-                                toggled: root.currentPage === index
-                                onPressed: root.currentPage = index;
-                                expanded: navRail.expanded
-                                buttonIcon: modelData.icon
-                                buttonIconRotation: modelData.iconRotation || 0
-                                buttonText: modelData.name
-                                showToggledHighlight: false
+                    Flickable { // Scrollable category list, the rail can be taller than the window
+                        id: navFlickable
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        contentHeight: railTabs.implicitHeight
+                        clip: true
+                        boundsBehavior: Flickable.StopAtBounds
+
+                        NavigationRailTabArray {
+                            id: railTabs
+                            width: navFlickable.width
+                            height: implicitHeight
+                            currentIndex: root.currentPage
+                            expanded: navRail.expanded
+                            Repeater {
+                                model: root.pages
+                                NavigationRailButton {
+                                    required property var index
+                                    required property var modelData
+                                    toggled: root.currentPage === index
+                                    onPressed: root.openPage(index);
+                                    expanded: navRail.expanded
+                                    buttonIcon: modelData.icon
+                                    buttonIconRotation: modelData.iconRotation || 0
+                                    buttonText: modelData.name
+                                    showToggledHighlight: false
+                                }
                             }
                         }
-                    }
-
-                    Item {
-                        Layout.fillHeight: true
                     }
                 }
             }
@@ -205,49 +549,65 @@ ApplicationWindow {
                 color: Appearance.m3colors.m3surfaceContainerLow
                 radius: Appearance.rounding.windowRounding - root.contentPadding
 
-                Loader {
-                    id: pageLoader
+                ColumnLayout {
                     anchors.fill: parent
-                    opacity: 1.0
+                    spacing: 0
 
-                    active: Config.ready
-                    Component.onCompleted: {
-                        source = root.pages[0].component
-                    }
-
-                    Connections {
-                        target: root
-                        function onCurrentPageChanged() {
-                            switchAnim.complete();
-                            switchAnim.start();
-                        }
-                    }
-
-                    SequentialAnimation {
-                        id: switchAnim
-
-                        NumberAnimation {
-                            target: pageLoader
-                            properties: "opacity"
-                            from: 1
-                            to: 0
-                            duration: 100
-                            easing.type: Appearance.animation.elementMoveExit.type
-                            easing.bezierCurve: Appearance.animationCurves.emphasizedFirstHalf
-                        }
-                        ParallelAnimation {
-                            PropertyAction {
-                                target: pageLoader
-                                property: "source"
-                                value: root.pages[root.currentPage].component
-                            }
-                            PropertyAction {
-                                target: pageLoader
-                                property: "anchors.topMargin"
-                                value: 20
+                    RowLayout { // Subpage header with back button
+                        visible: root.showingSubpage
+                        Layout.fillWidth: true
+                        Layout.margins: 8
+                        Layout.bottomMargin: 0
+                        spacing: 4
+                        RippleButton {
+                            implicitWidth: 40
+                            implicitHeight: 40
+                            buttonRadius: Appearance.rounding.full
+                            onClicked: root.goBack()
+                            contentItem: MaterialSymbol {
+                                anchors.centerIn: parent
+                                horizontalAlignment: Text.AlignHCenter
+                                text: "arrow_back"
+                                iconSize: 20
                             }
                         }
-                        ParallelAnimation {
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 0
+                            StyledText {
+                                text: root.currentCategory.name
+                                font.pixelSize: Appearance.font.pixelSize.smaller
+                                color: Appearance.colors.colSubtext
+                            }
+                            StyledText {
+                                text: root.currentSubpage.name
+                                font {
+                                    family: Appearance.font.family.title
+                                    pixelSize: Appearance.font.pixelSize.hugeass
+                                    variableAxes: Appearance.font.variableAxes.title
+                                }
+                                color: Appearance.colors.colOnLayer0
+                            }
+                        }
+                    }
+
+                    Loader {
+                        id: pageLoader
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+
+                        active: Config.ready
+                        visible: !root.showingCategoryList
+                        source: root.activeComponent
+                        onSourceChanged: switchAnim.restart()
+
+                        SequentialAnimation {
+                            id: switchAnim
+                            PropertyAction {
+                                target: pageLoader
+                                property: "opacity"
+                                value: 0
+                            }
                             NumberAnimation {
                                 target: pageLoader
                                 properties: "opacity"
@@ -257,15 +617,15 @@ ApplicationWindow {
                                 easing.type: Appearance.animation.elementMoveEnter.type
                                 easing.bezierCurve: Appearance.animationCurves.emphasizedLastHalf
                             }
-                            NumberAnimation {
-                                target: pageLoader
-                                properties: "anchors.topMargin"
-                                to: 0
-                                duration: 200
-                                easing.type: Appearance.animation.elementMoveEnter.type
-                                easing.bezierCurve: Appearance.animationCurves.emphasizedLastHalf
-                            }
                         }
+                    }
+
+                    Loader {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        active: Config.ready && root.showingCategoryList
+                        visible: active
+                        sourceComponent: categoryListPage
                     }
                 }
             }

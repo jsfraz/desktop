@@ -8,54 +8,9 @@ ContentPage {
     forceWidth: true
 
     ContentSection {
-        icon: "sync_alt"
-        title: Translation.tr("Parallax")
-
-        ConfigSwitch {
-            buttonIcon: "unfold_more_double"
-            text: Translation.tr("Vertical")
-            checked: Config.options.background.parallax.vertical
-            onCheckedChanged: {
-                Config.options.background.parallax.vertical = checked;
-            }
-        }
-
-        ConfigRow {
-            uniform: true
-            ConfigSwitch {
-                buttonIcon: "counter_1"
-                text: Translation.tr("Depends on workspace")
-                checked: Config.options.background.parallax.enableWorkspace
-                onCheckedChanged: {
-                    Config.options.background.parallax.enableWorkspace = checked;
-                }
-            }
-            ConfigSwitch {
-                buttonIcon: "side_navigation"
-                text: Translation.tr("Depends on sidebars")
-                checked: Config.options.background.parallax.enableSidebar
-                onCheckedChanged: {
-                    Config.options.background.parallax.enableSidebar = checked;
-                }
-            }
-        }
-        ConfigSpinBox {
-            icon: "loupe"
-            text: Translation.tr("Preferred wallpaper zoom (%)")
-            value: Config.options.background.parallax.workspaceZoom * 100
-            from: 10
-            to: 200
-            stepSize: 1
-            onValueChanged: {
-                Config.options.background.parallax.workspaceZoom = value / 100;
-            }
-        }
-    }
-
-    ContentSection {
         id: settingsClock
         icon: "clock_loader_40"
-        title: Translation.tr("Widget: Clock")
+        title: Translation.tr("Clock")
 
         function stylePresent(styleName) {
             if (!Config.options.background.widgets.clock.showOnlyWhenLocked && Config.options.background.widgets.clock.style === styleName) {
@@ -320,6 +275,15 @@ ContentPage {
             }
 
             ConfigSwitch {
+                buttonIcon: "date_range"
+                text: Translation.tr("Show date in the clock")
+                checked: Config.options.background.widgets.clock.cookie.dateInClock
+                onCheckedChanged: {
+                    Config.options.background.widgets.clock.cookie.dateInClock = checked;
+                }
+            }
+
+            ConfigSwitch {
                 buttonIcon: "autoplay"
                 text: Translation.tr("Constantly rotate")
                 checked: Config.options.background.widgets.clock.cookie.constantlyRotate
@@ -565,52 +529,6 @@ ContentPage {
                 onTextChanged: {
                     Config.options.background.widgets.clock.quote.text = text;
                 }
-            }
-        }
-    }
-
-    ContentSection {
-        icon: "weather_mix"
-        title: Translation.tr("Widget: Weather")
-
-        ConfigRow {
-            Layout.fillWidth: true
-
-            ConfigSwitch {
-                Layout.fillWidth: false
-                buttonIcon: "check"
-                text: Translation.tr("Enable")
-                checked: Config.options.background.widgets.weather.enable
-                onCheckedChanged: {
-                    Config.options.background.widgets.weather.enable = checked;
-                }
-            }
-            Item {
-                Layout.fillWidth: true
-            }
-            ConfigSelectionArray {
-                Layout.fillWidth: false
-                currentValue: Config.options.background.widgets.weather.placementStrategy
-                onSelected: newValue => {
-                    Config.options.background.widgets.weather.placementStrategy = newValue;
-                }
-                options: [
-                    {
-                        displayName: Translation.tr("Draggable"),
-                        icon: "drag_pan",
-                        value: "free"
-                    },
-                    {
-                        displayName: Translation.tr("Least busy"),
-                        icon: "category",
-                        value: "leastBusy"
-                    },
-                    {
-                        displayName: Translation.tr("Most busy"),
-                        icon: "shapes",
-                        value: "mostBusy"
-                    },
-                ]
             }
         }
     }

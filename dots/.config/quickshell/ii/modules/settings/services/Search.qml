@@ -1,0 +1,154 @@
+import QtQuick
+import QtQuick.Layouts
+import qs.services
+import qs.modules.common
+import qs.modules.common.widgets
+
+ContentPage {
+    forceWidth: true
+
+    ContentSection {
+        icon: "search"
+        title: Translation.tr("Search")
+
+        ConfigSwitch {
+            text: Translation.tr("Use Levenshtein distance-based algorithm instead of fuzzy")
+            checked: Config.options.search.sloppy
+            onCheckedChanged: {
+                Config.options.search.sloppy = checked;
+            }
+            StyledToolTip {
+                text: Translation.tr("Could be better if you make a ton of typos,\nbut results can be weird and might not work with acronyms\n(e.g. \"GIMP\" might not give you the paint program)")
+            }
+        }
+
+        ConfigSwitch {
+            text: Translation.tr("Show default actions without a prefix")
+            checked: Config.options.search.prefix.showDefaultActionsWithoutPrefix
+            onCheckedChanged: {
+                Config.options.search.prefix.showDefaultActionsWithoutPrefix = checked;
+            }
+        }
+
+        ConfigSpinBox {
+            icon: "av_timer"
+            text: Translation.tr("Non-app result delay (ms)")
+            value: Config.options.search.nonAppResultDelay
+            from: 0
+            to: 500
+            stepSize: 10
+            onValueChanged: {
+                Config.options.search.nonAppResultDelay = value;
+            }
+            StyledToolTip {
+                text: Translation.tr("Prevents lagging when typing")
+            }
+        }
+
+        ContentSubsection {
+            title: Translation.tr("Prefixes")
+            ConfigRow {
+                uniform: true
+                MaterialTextArea {
+                    Layout.fillWidth: true
+                    placeholderText: Translation.tr("Action")
+                    text: Config.options.search.prefix.action
+                    wrapMode: TextEdit.Wrap
+                    onTextChanged: {
+                        Config.options.search.prefix.action = text;
+                    }
+                }
+                MaterialTextArea {
+                    Layout.fillWidth: true
+                    placeholderText: Translation.tr("Clipboard")
+                    text: Config.options.search.prefix.clipboard
+                    wrapMode: TextEdit.Wrap
+                    onTextChanged: {
+                        Config.options.search.prefix.clipboard = text;
+                    }
+                }
+                MaterialTextArea {
+                    Layout.fillWidth: true
+                    placeholderText: Translation.tr("Emojis")
+                    text: Config.options.search.prefix.emojis
+                    wrapMode: TextEdit.Wrap
+                    onTextChanged: {
+                        Config.options.search.prefix.emojis = text;
+                    }
+                }
+                MaterialTextArea {
+                    Layout.fillWidth: true
+                    placeholderText: Translation.tr("App")
+                    text: Config.options.search.prefix.app
+                    wrapMode: TextEdit.Wrap
+                    onTextChanged: {
+                        Config.options.search.prefix.app = text;
+                    }
+                }
+            }
+
+            ConfigRow {
+                uniform: true
+                MaterialTextArea {
+                    Layout.fillWidth: true
+                    placeholderText: Translation.tr("Math")
+                    text: Config.options.search.prefix.math
+                    wrapMode: TextEdit.Wrap
+                    onTextChanged: {
+                        Config.options.search.prefix.math = text;
+                    }
+                }
+                MaterialTextArea {
+                    Layout.fillWidth: true
+                    placeholderText: Translation.tr("Shell command")
+                    text: Config.options.search.prefix.shellCommand
+                    wrapMode: TextEdit.Wrap
+                    onTextChanged: {
+                        Config.options.search.prefix.shellCommand = text;
+                    }
+                }
+                MaterialTextArea {
+                    Layout.fillWidth: true
+                    placeholderText: Translation.tr("Web search")
+                    text: Config.options.search.prefix.webSearch
+                    wrapMode: TextEdit.Wrap
+                    onTextChanged: {
+                        Config.options.search.prefix.webSearch = text;
+                    }
+                }
+            }
+        }
+        ContentSubsection {
+            title: Translation.tr("Web search")
+            MaterialTextArea {
+                Layout.fillWidth: true
+                placeholderText: Translation.tr("Base URL")
+                text: Config.options.search.engineBaseUrl
+                wrapMode: TextEdit.Wrap
+                onTextChanged: {
+                    Config.options.search.engineBaseUrl = text;
+                }
+            }
+
+            ConfigTextField {
+                icon: "imagesearch_roller"
+                text: Translation.tr("Image search base URL")
+                value: Config.options.search.imageSearch.imageSearchEngineBaseUrl
+                placeholder: "https://lens.google.com/uploadbyurl?url="
+                onEdited: newValue => {
+                    Config.options.search.imageSearch.imageSearchEngineBaseUrl = newValue;
+                }
+            }
+
+            ConfigTextField {
+                icon: "block"
+                text: Translation.tr("Excluded sites")
+                value: (Config.options.search.excludedSites ?? []).join(", ")
+                placeholder: Translation.tr("Comma-separated domains")
+                onEdited: newValue => {
+                    Config.options.search.excludedSites = newValue.split(",").map(name => name.trim()).filter(name => name.length > 0);
+                }
+            }
+        }
+    }
+}

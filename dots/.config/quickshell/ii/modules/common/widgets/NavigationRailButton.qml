@@ -14,7 +14,7 @@ TabButton {
     property string buttonText
     property bool expanded: false
     property bool showToggledHighlight: true
-    readonly property real visualWidth: root.expanded ? root.baseSize + 20 + itemText.implicitWidth : root.baseSize
+    readonly property real visualWidth: root.expanded ? root.width : root.baseSize
 
     property real baseSize: 56
     property real baseHighlightHeight: 32

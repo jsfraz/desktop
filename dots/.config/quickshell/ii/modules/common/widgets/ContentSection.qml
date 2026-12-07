@@ -14,6 +14,7 @@ ColumnLayout {
     spacing: 6
 
     RowLayout {
+        visible: root.title.length > 0 || root.icon.length > 0
         spacing: 6
         OptionalMaterialSymbol {
             icon: root.icon

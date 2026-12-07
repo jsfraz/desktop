@@ -21,7 +21,7 @@ Singleton {
     property bool wifiScanning: false
     property bool wifiConnecting: connectProc.running
     property WifiAccessPoint wifiConnectTarget
-    readonly property list<WifiAccessPoint> wifiNetworks: []
+    property var wifiNetworks: []
     readonly property WifiAccessPoint active: wifiNetworks.find(n => n.active) ?? null
     readonly property list<var> friendlyWifiNetworks: [...wifiNetworks].sort((a, b) => {
         if (a.active && !b.active)
@@ -98,6 +98,10 @@ Singleton {
 
     Process {
         id: enableWifiProc
+        onExited: { // Radio state and the network list both change
+            wifiStatusProcess.running = true;
+            getNetworks.running = true;
+        }
     }
 
     Process {
@@ -150,6 +154,7 @@ Singleton {
                 getNetworks.running = true;
             }
         }
+        onExited: wifiScanning = false // Scan fails when the radio is off
     }
 
     // Status update
@@ -320,6 +325,10 @@ Singleton {
                         }));
                     }
                 }
+
+                // Reassign so that models bound to this property update. Mutating the
+                // array in place leaves them holding destroyed WifiAccessPoints.
+                root.wifiNetworks = Array.from(rNetworks);
             }
         }
     }
