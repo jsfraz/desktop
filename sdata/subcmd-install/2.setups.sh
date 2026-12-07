@@ -19,6 +19,16 @@ function setup_user_group(){
     x sudo usermod -aG video,i2c,input "$(whoami)"
   fi
 }
+
+function setup_tty_autologin(){
+  local tty="tty1"
+  local agetty_bin="$(command -v agetty || echo /usr/sbin/agetty)"
+  local dropin_dir="/etc/systemd/system/getty@${tty}.service.d"
+  x sudo mkdir -p "$dropin_dir"
+  x bash -c "printf '%s\n' '[Service]' 'ExecStart=' 'ExecStart=-${agetty_bin} --autologin $(whoami) --noreset --noclear %I \${TERM}' | sudo tee '${dropin_dir}/autologin.conf' >/dev/null"
+  x sudo systemctl daemon-reload
+  echo -e "${STY_YELLOW}Autologin on ${tty} takes effect after reboot. It only logs in: Hyprland must be started from the login shell (e.g. ~/.bash_profile) and the Quickshell lock screen enabled on startup, otherwise ${tty} is a shell without a password.${STY_RST}"
+}
 #####################################################################################
 # These python packages are installed using uv into the venv (virtual environment). Once the folder of the venv gets deleted, they are all gone cleanly. So it's considered as setups, not dependencies.
 showfun install-python-packages
@@ -52,6 +62,7 @@ if [[ -d /run/systemd/system ]]; then
       fi
     fi
     v sudo systemctl enable bluetooth --now
+    v setup_tty_autologin
   else
     echo -e "${STY_RED}Systemd detected, but the systemctl command is unavailable.${STY_RST}"
     pause
