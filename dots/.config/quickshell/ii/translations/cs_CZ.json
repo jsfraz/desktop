@@ -954,6 +954,7 @@
   "Wallpaper": "Tapeta",
   "Weather widget": "Widget počasí",
   "When enabled, the shell picks the transparency values itself": "Když je zapnuto, shell si hodnoty průhlednosti volí sám",
+  "When enabled, the shell picks the blur radius itself": "Když je zapnuto, shell si poloměr rozmazání volí sám",
   "Widgets (%)": "Widgety (%)",
   "e.g. eDP-1": "např. eDP-1",
   "Turn on Wi-Fi to see networks": "Zapněte Wi-Fi, ať se zobrazí sítě",

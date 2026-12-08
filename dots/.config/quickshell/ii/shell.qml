@@ -31,6 +31,7 @@ ShellRoot {
         Idle.load()
         Wallpapers.load()
         Updates.load()
+        HyprlandBlur.load()
     }
 
 
